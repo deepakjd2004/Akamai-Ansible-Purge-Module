@@ -68,7 +68,7 @@ Example playbook for e.g. purge.yml:
     section: "default"
     purge_type: url
     network: production
-    objects: - "https://www.gunrealestate.online/" - "https://www.gunrealestate.online/services.html"
+    objects: - "https://www.sample.online/" - "https://www.sample.online/services.html"
     register: purge_result
 
   - name: Show Akamai purge API response
