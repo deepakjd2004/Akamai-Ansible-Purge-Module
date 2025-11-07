@@ -6,12 +6,12 @@
       akamai_purge:
         auth_method: edgerc
         edgerc_path: "~/.edgerc"
-        section: "advsol-vanand"
+        section: "default"
         purge_type: cpcode
         network: staging
         objects:
-          - 1596412 
-          - 1596413
+          - 159xxxx
+          - 159xxxx
       register: purge_result
 
     - name: Show Akamai purge API response
