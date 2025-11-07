@@ -1,0 +1,19 @@
+- name: Purge via .edgerc
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Purge Operation
+      akamai_purge:
+        auth_method: edgerc
+        edgerc_path: "~/.edgerc"
+        section: "default"
+        purge_type: url
+        network: production
+        objects:
+          - "https://www.sample.online/"
+          - "https://www.sample.online/services.html"
+      register: purge_result
+
+    - name: Show Akamai purge API response
+      debug:
+        var: purge_result.response

@@ -1,0 +1,19 @@
+- name: Purge via .edgerc
+  hosts: localhost
+  connection: local
+  tasks:
+    - name: Purge Operation
+      akamai_purge:
+        auth_method: edgerc
+        edgerc_path: "~/.edgerc"
+        section: "advsol-vanand"
+        purge_type: cpcode
+        network: staging
+        objects:
+          - 1596412 
+          - 1596413
+      register: purge_result
+
+    - name: Show Akamai purge API response
+      debug:
+        var: purge_result.response
